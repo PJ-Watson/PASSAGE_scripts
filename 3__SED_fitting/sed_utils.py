@@ -89,6 +89,9 @@ generic_name_mapping = {
     "f475w": "HST_WFC3_UVIS1.F475W",
     "f625w": "HST_WFC3_UVIS1.F625W",
     "f814w": "HST_ACS_WFC.F814W",
+    "f606w": "HST_ACS_WFC.F606W",
+    "f775w": "HST_ACS_WFC.F775W",
+    "f850lp": "HST_ACS_WFC.F850LP",
 }
 
 cosmosweb_name_mapping = {
@@ -1171,7 +1174,20 @@ def prepare_catalogues(
         # collisions with the NIRcam filters. This is discarded in the
         # `passagepipe`-produced photcats, which will lead to problems if
         # any ancillary photometry is included.
-        for filt in ["f115wn", "f150wn", "f200wn", "f115w", "f150w", "f200w"]:
+        for filt in [
+            "f606w",
+            "f775w",
+            "f475w",
+            "f625w",
+            "f814w",
+            "f850lp",
+            "f115wn",
+            "f150wn",
+            "f200wn",
+            "f115w",
+            "f150w",
+            "f200w",
+        ]:
             if f"{filt}_flux_auto" in passage_matched_phot.colnames:
                 cat_filt = generic_name_mapping[filt]
                 filter_list.append(str(filt_dir / f"{cat_filt}.dat"))
@@ -1181,16 +1197,30 @@ def prepare_catalogues(
                     f"{filt}_fluxerr_auto"
                 ]
 
+        # `passagepipe` ISO corrected fluxes are wrong, do not use them
+        # for filt in ["f475w", "f625w", "f814w"]:
+        #     if f"{filt}_flux_iso_corr" in passage_matched_phot.colnames:
+        #         cat_filt = generic_name_mapping[filt]
+        #         filter_list.append(str(filt_dir / f"{cat_filt}.dat"))
+
+        #         phot_cat[f"{cat_filt}_flux"] = passage_matched_phot[
+        #             f"{filt}_flux_iso_corr"
+        #         ]
+        #         phot_cat[f"{cat_filt}_err"] = passage_matched_phot[
+        #             f"{filt}_fluxerr_iso_corr"
+        #         ]
+
+        # This should only be triggered once we have fixed the photcats
         for filt in ["f475w", "f625w", "f814w"]:
-            if f"{filt}_flux_iso_corr" in passage_matched_phot.colnames:
+            if f"{filt}_flux_auto_corr" in passage_matched_phot.colnames:
                 cat_filt = generic_name_mapping[filt]
                 filter_list.append(str(filt_dir / f"{cat_filt}.dat"))
 
                 phot_cat[f"{cat_filt}_flux"] = passage_matched_phot[
-                    f"{filt}_flux_iso_corr"
+                    f"{filt}_flux_auto_corr"
                 ]
                 phot_cat[f"{cat_filt}_err"] = passage_matched_phot[
-                    f"{filt}_fluxerr_iso_corr"
+                    f"{filt}_fluxerr_auto_corr"
                 ]
 
         # uniq, uniq_ct = np.unique(phot_cat[cosmos_id_name], return_counts=True)

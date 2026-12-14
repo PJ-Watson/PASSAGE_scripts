@@ -190,7 +190,7 @@ if __name__ == "__main__":
             fit_instructions=pipes_params,
             load_data=basic_load_fn,
             spectrum_exists=False,
-            make_plots=True,
+            make_plots=False,
             cat_filt_list=filter_list,
             redshifts=bagpipes_input_cat["zspec"],
             redshift_sigma=np.max(
@@ -202,7 +202,7 @@ if __name__ == "__main__":
             run=run_name,
             full_catalogue=True,
             load_line_fluxes=emlines_load_fn,
-            mujy_plot=True,
+            mujy_plot=False,
         )
         cat_fit.fit(n_live=400, verbose=True, mpi_serial=True, track_backlog=True)
 
