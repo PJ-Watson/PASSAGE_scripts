@@ -7,15 +7,15 @@ from pathlib import Path
 import numpy as np
 from astropy.io import fits
 from astropy.table import Table
-from niriss_tools.grism import MultiRegionFit
+from wfss_tools.grism import MultiRegionFit
 
 # Latest context
 os.environ["CRDS_CONTEXT"] = "jwst_1467.pmap"
 # Set to "NGDEEP" to use those calibrations
 os.environ["NIRISS_CALIB"] = "CONF/CUSTOM/COMBINE_NGDEEP_A_GRIZLI_{1}_{0}_V1.conf"
 
-# https://github.com/PJ-Watson/niriss-tools
-from niriss_tools import pipeline
+# https://github.com/PJ-Watson/wfss-tools
+from wfss_tools import pipeline
 
 # Change this to reduce a different field
 root_dir = Path(os.getenv("ROOT_DIR"))

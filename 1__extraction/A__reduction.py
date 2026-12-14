@@ -70,14 +70,10 @@ if mpi_rank == 0:
 if MPI_avail:
     comm.Barrier()
 
-# https://github.com/PJ-Watson/niriss-tools
-from niriss_tools.pipeline import (
-    gen_associations,
-    process_using_aws,
-    queryMAST,
-    recursive_merge,
-    stsci_det1,
-)
+# https://github.com/PJ-Watson/wfss-tools
+from extraction_utils import queryMAST
+from reduction import gen_associations, process_using_aws, stsci_det1
+from wfss_tools.utils import recursive_merge
 
 root_dir = Path(os.path.expandvars(config["general"].get("root_dir", Path.cwd())))
 field = config["general"].get("field")
@@ -230,7 +226,7 @@ if __name__ == "__main__":
             assert hdr.get("GRBKGSUB", False), "Running grism background subtraction"
         except:
             if mpi_rank == 0:
-                from niriss_tools.pipeline import grism_background_subtraction
+                from reduction import grism_background_subtraction
 
                 grism_background_subtraction(
                     field_root=field_name,
@@ -296,8 +292,8 @@ if __name__ == "__main__":
         ):
 
             from astropy.wcs import WCS
-            from niriss_tools.isophotal import reproject_image
-            from niriss_tools.pipeline import regen_catalogue
+            from wfss_tools.isophotal import reproject_image
+            from misc import regen_catalogue
 
             # The point of this is to align to the v0.5 reduction seg map
             old_seg_name = Path(

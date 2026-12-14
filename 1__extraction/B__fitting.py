@@ -61,9 +61,9 @@ if mpi_rank == 0:
 if MPI_avail:
     comm.Barrier()
 
-# https://github.com/PJ-Watson/niriss-tools
-from niriss_tools.grism.utils import gen_stacked_beams
-from niriss_tools.pipeline import separate_oned_spectra
+# https://github.com/PJ-Watson/wfss-tools
+from wfss_tools.grism.utils import gen_stacked_beams
+from extraction_utils import separate_oned_spectra
 
 root_dir = Path(os.path.expandvars(config["general"].get("root_dir", Path.cwd())))
 field = config["general"].get("field")
@@ -519,7 +519,7 @@ if __name__ == "__main__":
 
         if config.get("line_finding", {}).get("zip_outputs", False):
 
-            from niriss_tools.pipeline.utils import gen_linefinding_outputs
+            from extraction_utils import gen_linefinding_outputs
 
             line_finding_kwargs = config.get("line_finding", {})
             line_finding_kwargs.pop("zip_outputs")
@@ -535,7 +535,7 @@ if __name__ == "__main__":
 
         if config.get("pygcg", {}).get("zip_outputs", False):
 
-            from niriss_tools.pipeline.utils import gen_pygcg_outputs
+            from extraction_utils import gen_pygcg_outputs
 
             pygcg_kwargs = config.get("pygcg", {})
             pygcg_kwargs.pop("zip_outputs")

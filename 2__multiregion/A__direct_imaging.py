@@ -16,8 +16,8 @@ os.environ["CRDS_CONTEXT"] = "jwst_1467.pmap"
 # Set to "NGDEEP" to use those calibrations
 os.environ["NIRISS_CALIB"] = "CONF/CUSTOM/COMBINE_NGDEEP_A_GRIZLI_{1}_{0}_V1.conf"
 
-# https://github.com/PJ-Watson/niriss-tools
-from niriss_tools import pipeline
+# https://github.com/PJ-Watson/wfss-tools
+from wfss_tools import pipeline
 
 # Change this to reduce a different field
 root_dir = Path(os.getenv("ROOT_DIR"))
@@ -240,7 +240,7 @@ if __name__ == "__main__":
 
     else:
 
-        from niriss_tools.isophotal import reproject_and_convolve
+        from wfss_tools.isophotal import reproject_and_convolve
 
         conv_dict = {}
         for filt_key, old_details in prelim_dict.items():

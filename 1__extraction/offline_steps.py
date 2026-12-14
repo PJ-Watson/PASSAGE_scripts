@@ -50,10 +50,10 @@ if __name__ == "__main__":
                 orig, target_is_directory=orig.is_dir()
             )
 
-    # https://github.com/PJ-Watson/niriss-tools
-    from niriss_tools.pipeline import (
+    # Previously part of https://github.com/PJ-Watson/wfss-tools
+    from extraction_utils import queryMAST
+    from reduction import (
         construct_exposure_table,
-        queryMAST,
         radec_catalogue_from_obs_table,
     )
 

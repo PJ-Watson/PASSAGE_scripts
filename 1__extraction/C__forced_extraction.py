@@ -15,7 +15,6 @@ os.environ["CRDS_CONTEXT"] = "jwst_1467.pmap"
 # Set to "NGDEEP" to use those calibrations
 os.environ["NIRISS_CALIB"] = "CONF/CUSTOM/COMBINE_NGDEEP_A_GRIZLI_{1}_{0}_V1.conf"
 
-from niriss_tools import pipeline
 
 # Change this to reduce a different field
 root_dir = Path(os.getenv("ROOT_DIR"))
@@ -125,7 +124,7 @@ if __name__ == "__main__":
     os.system(f"ln -s ../Prep/*dr[zc]*.fits .")
 
     if not (forced_dir / f"{field_name}-ir_seg.fits").is_file():
-        from niriss_tools.pipeline import regen_catalogue
+        from misc import regen_catalogue
 
         segment_map = fits.getdata(forced_seg_path)
 

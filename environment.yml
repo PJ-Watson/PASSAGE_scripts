@@ -18,6 +18,7 @@ dependencies:
   - multinest
   - pip:
     - grizli[jwst,aws]@git+https://github.com/PJ-Watson/grizli@new_workflow
-    - niriss-tools@git+https://github.com/PJ-Watson/niriss-tools
+    - wfss-tools@git+https://github.com/PJ-Watson/wfss-tools
     - astrocolour@git+https://github.com/PJ-Watson/astrocolour
     - scipy>=1.18
+    - tomlkit
