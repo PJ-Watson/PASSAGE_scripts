@@ -292,7 +292,7 @@ if __name__ == "__main__":
         ):
 
             from astropy.wcs import WCS
-            from wfss_tools.isophotal import reproject_image
+            from wfss_tools.imaging.reproject import reproject_image
             from misc import regen_catalogue
 
             # The point of this is to align to the v0.5 reduction seg map

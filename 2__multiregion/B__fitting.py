@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from astropy.io import fits
 from astropy.table import Table
-from wfss_tools.grism import MultiRegionFit
+from wfss_tools.fitting import MultiRegionFit
 
 # Latest context
 os.environ["CRDS_CONTEXT"] = "jwst_1467.pmap"

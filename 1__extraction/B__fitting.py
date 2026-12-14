@@ -62,7 +62,7 @@ if MPI_avail:
     comm.Barrier()
 
 # https://github.com/PJ-Watson/wfss-tools
-from wfss_tools.grism.utils import gen_stacked_beams
+from wfss_tools.backends.grizli_utils import gen_stacked_beams
 from extraction_utils import separate_oned_spectra
 
 root_dir = Path(os.path.expandvars(config["general"].get("root_dir", Path.cwd())))

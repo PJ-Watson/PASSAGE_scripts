@@ -240,7 +240,7 @@ if __name__ == "__main__":
 
     else:
 
-        from wfss_tools.isophotal import reproject_and_convolve
+        from wfss_tools.imaging.psf import reproject_and_convolve
 
         conv_dict = {}
         for filt_key, old_details in prelim_dict.items():
