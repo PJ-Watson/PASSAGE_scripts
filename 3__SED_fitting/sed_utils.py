@@ -1170,33 +1170,6 @@ def prepare_catalogues(
         ]
         filter_list = []
 
-        # grizli appends `n` to the NIRISS filter names to avoid namespace
-        # collisions with the NIRcam filters. This is discarded in the
-        # `passagepipe`-produced photcats, which will lead to problems if
-        # any ancillary photometry is included.
-        for filt in [
-            "f606w",
-            "f775w",
-            "f475w",
-            "f625w",
-            "f814w",
-            "f850lp",
-            "f115wn",
-            "f150wn",
-            "f200wn",
-            "f115w",
-            "f150w",
-            "f200w",
-        ]:
-            if f"{filt}_flux_auto" in passage_matched_phot.colnames:
-                cat_filt = generic_name_mapping[filt]
-                filter_list.append(str(filt_dir / f"{cat_filt}.dat"))
-
-                phot_cat[f"{cat_filt}_flux"] = passage_matched_phot[f"{filt}_flux_auto"]
-                phot_cat[f"{cat_filt}_err"] = passage_matched_phot[
-                    f"{filt}_fluxerr_auto"
-                ]
-
         # `passagepipe` ISO corrected fluxes are wrong, do not use them
         # for filt in ["f475w", "f625w", "f814w"]:
         #     if f"{filt}_flux_iso_corr" in passage_matched_phot.colnames:
@@ -1223,21 +1196,39 @@ def prepare_catalogues(
                     f"{filt}_fluxerr_auto_corr"
                 ]
 
-        # uniq, uniq_ct = np.unique(phot_cat[cosmos_id_name], return_counts=True)
-        # phot_cat["flux_scale"] = 1.0
-        # for dup_id in uniq[uniq_ct > 1]:
-        #     if dup_id == -99:
-        #         continue
-        #     print(f"Duplicate COSMOS ID : {dup_id}")
-        #     total_flux = np.nansum(
-        #         phot_cat[phot_cat[cosmos_id_name] == dup_id]["flux_auto"]
-        #     )
-        #     for idx in np.argwhere(phot_cat[cosmos_id_name] == dup_id):
-        #         flux_scale = phot_cat["flux_auto"][idx] / total_flux
-        #         for c in phot_cat.colnames[7:]:
-        #             if ("wn_" not in c) and (("_flux" in c) or ("_err" in c)):
-        #                 phot_cat[c][idx] *= flux_scale
-        #         phot_cat["flux_scale"][idx] = flux_scale
+                bad_idx = np.isclose(phot_cat[f"{cat_filt}_flux"], -99.0)
+                phot_cat[f"{cat_filt}_flux"][bad_idx] = np.nan
+                phot_cat[f"{cat_filt}_err"][bad_idx] = np.nan
+
+        # grizli appends `n` to the NIRISS filter names to avoid namespace
+        # collisions with the NIRcam filters. This is discarded in the
+        # `passagepipe`-produced photcats, which will lead to problems if
+        # any ancillary photometry is included.
+        for filt in [
+            "f606w",
+            "f775w",
+            "f475w",
+            "f625w",
+            "f814w",
+            "f850lp",
+            "f115wn",
+            "f150wn",
+            "f200wn",
+            "f115w",
+            "f150w",
+            "f200w",
+        ]:
+            if f"{filt}_flux_auto" in passage_matched_phot.colnames:
+                cat_filt = generic_name_mapping[filt]
+                if str(filt_dir / f"{cat_filt}.dat") in filter_list:
+                    continue
+
+                filter_list.append(str(filt_dir / f"{cat_filt}.dat"))
+
+                phot_cat[f"{cat_filt}_flux"] = passage_matched_phot[f"{filt}_flux_auto"]
+                phot_cat[f"{cat_filt}_err"] = passage_matched_phot[
+                    f"{filt}_fluxerr_auto"
+                ]
 
         phot_cat.write(passage_dir / field / f"{field}_bagpipes_input_{fit_ver}.fits")
 

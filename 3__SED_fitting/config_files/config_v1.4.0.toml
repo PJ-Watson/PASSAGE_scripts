@@ -23,15 +23,16 @@ upload_dir = "to_upload"
 fit_ver = "v1.4.0"
 # The fields to attempt to fit
 fields = [
+  "Par675",
+  "Par034",
   # "Par682",
-  # "Par016",
-  # "Par019",
-  # "Par021",
-  # "Par034",
-  # "Par040",
-  # "Par042",
-  # "Par044",
-  "Par056",
+  "Par016",
+  "Par019",
+  "Par021",
+  "Par040",
+  "Par042",
+  "Par044",
+  # "Par056",
 ]
 # Include emission line fluxes in the fit
 fit_emlines = true
@@ -47,7 +48,8 @@ z_cat_name_template = "{field}lines_catalog_farhan.dat"
 # Mapping the column names to `id`, `zspec`, and `zspec_err`
 z_cat_colnames = { id = "id_photcat", zspec = "redshift", zspec_err = "redshift_error" }
 # photcat name format
-photcat_name_template = "{field}_phot_new_with_HST.fits"
+# photcat_name_template = "{field}_phot_new_with_HST.fits"
+photcat_name_template = "{field}_phot_updated.fits"
 # PASSAGE emission line catalogue name format
 emline_cat_name_template = "{field}lines_catalog_farhan.dat"
 
